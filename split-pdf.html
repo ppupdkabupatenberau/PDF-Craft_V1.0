@@ -53,7 +53,9 @@
           <nav
             class="hidden md:flex space-x-6 text-sm font-semibold text-slate-600"
           >
-            <a href="compress-pdf.html" class="hover:text-brand-500 transition">COMPRESS PDF</a>
+            <a href="compress-pdf.html" class="hover:text-brand-500 transition"
+              >COMPRESS PDF</a
+            >
             <a href="merge-pdf.html" class="hover:text-brand-500 transition"
               >MERGE PDF</a
             >
@@ -520,7 +522,24 @@
 
           card.addEventListener("click", () => {
             selectedPagesStatus[i] = !selectedPagesStatus[i];
-            renderThumbnails();
+            const on = selectedPagesStatus[i];
+            // ubah kartu ini saja, tanpa menggambar ulang semua thumbnail
+            [
+              "border-brand-500",
+              "shadow-md",
+              "ring-2",
+              "ring-brand-500/20",
+            ].forEach((c) => card.classList.toggle(c, on));
+            ["border-slate-200", "opacity-60"].forEach((c) =>
+              card.classList.toggle(c, !on),
+            );
+            const mark = card.firstElementChild;
+            ["bg-emerald-500", "text-white"].forEach((c) =>
+              mark.classList.toggle(c, on),
+            );
+            ["bg-slate-200", "text-transparent"].forEach((c) =>
+              mark.classList.toggle(c, !on),
+            );
             updateSummary();
           });
 
