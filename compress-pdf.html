@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Kompres PDF - PDFCraft</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              brand: {
+                50: "#fff1f2",
+                500: "#e11d48",
+                600: "#be123c",
+                700: "#9f1239",
+              },
+            },
+          },
+        },
+      };
+    </script>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+  </head>
+  <body
+    class="bg-slate-50 text-slate-800 font-sans antialiased min-h-screen flex flex-col justify-between"
+  >
+    <!-- Top Navigation Bar -->
+    <header class="bg-white border-b border-slate-200 sticky top-0 z-50">
+      <div
+        class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between"
+      >
+        <div class="flex items-center space-x-8">
+          <a href="index.html" class="flex items-center space-x-2">
+            <div
+              class="bg-brand-500 text-white p-2 rounded-xl font-black text-xl tracking-wider shadow-md shadow-brand-500/20"
+            >
+              <i class="fa-solid fa-file-pdf"></i> PDF
+            </div>
+            <span class="text-xl font-bold text-slate-900">Craft</span>
+          </a>
+          <nav
+            class="hidden md:flex space-x-6 text-sm font-semibold text-slate-600"
+          >
+            <a href="merge-pdf.html" class="hover:text-brand-500 transition"
+              >MERGE PDF</a
+            >
+            <a href="split-pdf.html" class="hover:text-brand-500 transition"
+              >SPLIT PDF</a
+            >
+            <a href="rotate-pdf.html" class="hover:text-brand-500 transition"
+              >ROTATE PDF</a
+            >
+            <div class="relative group">
+              <a
+                href="#"
+                class="hover:text-brand-500 transition flex items-center gap-1 py-1"
+              >
+                CONVERT PDF
+                <i
+                  class="fa-solid fa-chevron-down text-xs transition-transform group-hover:rotate-180"
+                ></i>
+              </a>
+              <div
+                class="absolute left-0 mt-1 w-56 bg-white border border-slate-200 rounded-2xl shadow-xl py-2 hidden group-hover:block z-50"
+              >
+                <a
+                  href="pdf-to-word.html"
+                  class="block px-4 py-2 text-xs font-semibold text-slate-700 hover:bg-brand-50 hover:text-brand-500 transition flex items-center gap-2"
+                >
+                  <i class="fa-solid fa-file-word text-brand-500 w-4"></i> PDF
+                  to Word
+                </a>
+                <a
+                  href="pdf-to-excel.html"
+                  class="block px-4 py-2 text-xs font-semibold text-slate-700 hover:bg-brand-50 hover:text-brand-500 transition flex items-center gap-2"
+                >
+                  <i class="fa-solid fa-file-excel text-emerald-600 w-4"></i>
+                  PDF to Excel
+                </a>
+                <a
+                  href="jpg-to-pdf.html"
+                  class="block px-4 py-2 text-xs font-semibold text-slate-700 hover:bg-brand-50 hover:text-brand-500 transition flex items-center gap-2"
+                >
+                  <i class="fa-solid fa-file-image text-amber-600 w-4"></i> JPG
+                  to PDF
+                </a>
+              </div>
+            </div>
+          </nav>
+        </div>
+        <div class="flex items-center space-x-3">
+          <a
+            href="#"
+            class="text-sm font-semibold text-slate-700 hover:text-brand-500 px-3 py-2 transition"
+            >Login</a
+          >
+          <a
+            href="#"
+            class="text-sm font-semibold text-white bg-brand-500 hover:bg-brand-600 px-4 py-2 rounded-xl shadow-sm transition"
+            >Sign up</a
+          >
+        </div>
+      </div>
+    </header>
+
+    <main class="flex-grow w-full max-w-2xl mx-auto px-4 py-12">
+<h1 class="text-4xl font-extrabold text-center mb-3">Kompres PDF</h1>
+<p class="text-center text-slate-600 mb-8">File diproses di perangkat Anda dan tidak diunggah ke server.</p>
+<div class="bg-white border border-slate-200 rounded-3xl p-6 shadow-sm">
+<label id="drop" class="block border-2 border-dashed border-slate-300 rounded-2xl p-10 text-center cursor-pointer hover:border-brand-500 break-all"><input type="file" id="file" accept="application/pdf" class="sr-only"><b id="name" class="block text-xl">Pilih file PDF</b><span id="info" class="text-slate-500">atau seret ke sini</span></label>
+<div class="grid sm:grid-cols-3 gap-2 my-5"><label class="border border-slate-200 rounded-xl p-3 cursor-pointer has-[:checked]:border-brand-500 has-[:checked]:bg-brand-50"><input type="radio" name="q" value="2,0.8"> <b>Ringan</b><span class="block text-xs text-slate-500">Paling tajam</span></label><label class="border border-slate-200 rounded-xl p-3 cursor-pointer has-[:checked]:border-brand-500 has-[:checked]:bg-brand-50"><input type="radio" name="q" value="1.5,0.65" checked> <b>Sedang</b><span class="block text-xs text-slate-500">Seimbang</span></label><label class="border border-slate-200 rounded-xl p-3 cursor-pointer has-[:checked]:border-brand-500 has-[:checked]:bg-brand-50"><input type="radio" name="q" value="1,0.45"> <b>Kuat</b><span class="block text-xs text-slate-500">Paling kecil</span></label></div>
+<button id="go" disabled class="w-full py-3.5 bg-brand-500 hover:bg-brand-600 text-white font-bold rounded-2xl disabled:opacity-40">Kompres PDF</button>
+<p id="status" role="status" class="mt-3 text-slate-600"></p>
+<div id="result" hidden class="mt-4">
+<p>Sebelum: <b id="s1"></b></p><div class="h-7 rounded bg-slate-300 mb-3"></div>
+<p>Sesudah: <b id="s2"></b></p><div id="after" class="h-7 rounded bg-brand-500 mb-4 transition-all duration-700"></div>
+<button id="dl" class="w-full py-3.5 bg-slate-900 text-white font-bold rounded-2xl">Unduh PDF</button>
+</div></div>
+<p class="text-xs text-slate-500 mt-4">Halaman hasil kompresi menjadi gambar, sehingga teks tidak bisa disalin dan tautan hilang. Simpan file asli Anda.</p>
+</main>
+<!-- Footer -->
+    <footer
+      class="bg-white border-t border-slate-200 py-8 text-center text-xs text-slate-500"
+    >
+      <p>&copy; 2026 PDFCraft. All rights reserved.</p>
+    </footer>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script>
+const $=id=>document.getElementById(id);
+let file,out,busy=false;
+const size=b=>b<1048576?(b/1024).toFixed(0)+' KB':(b/1048576).toFixed(2)+' MB';
+function pick(f){
+  if(!f||busy)return;
+  $('result').hidden=true;out=null;
+  if(!/\.pdf$/i.test(f.name)){file=null;$('go').disabled=true;$('status').textContent='File itu bukan PDF. Pilih file berakhiran .pdf.';return}
+  file=f;$('name').textContent=f.name;$('info').textContent=size(f.size);$('go').disabled=false;$('status').textContent='';
+}
+$('file').onchange=e=>pick(e.target.files[0]);
+const d=$('drop');
+d.ondragover=e=>{e.preventDefault();d.classList.add('over')};
+d.ondragleave=()=>d.classList.remove('over');
+d.ondrop=e=>{e.preventDefault();d.classList.remove('over');pick(e.dataTransfer.files[0])};
+document.querySelectorAll('[name=q]').forEach(r=>r.onchange=()=>{$('result').hidden=true;$('status').textContent=''});
+$('go').onclick=async()=>{
+  busy=true;$('go').disabled=true;$('file').disabled=true;$('result').hidden=true;
+  try{
+    const [scale,q]=document.querySelector('[name=q]:checked').value.split(',').map(Number);
+    const src=await pdfjsLib.getDocument({data:await file.arrayBuffer()}).promise;
+    let doc;
+    for(let i=1;i<=src.numPages;i++){
+      $('status').textContent=`Memproses halaman ${i} dari ${src.numPages}…`;
+      const page=await src.getPage(i),base=page.getViewport({scale:1}),vp=page.getViewport({scale});
+      const c=document.createElement('canvas');c.width=vp.width;c.height=vp.height;
+      await page.render({canvasContext:c.getContext('2d'),viewport:vp}).promise;
+      const fmt=[base.width,base.height],o=base.width>base.height?'l':'p';
+      if(!doc)doc=new jspdf.jsPDF({unit:'pt',format:fmt,orientation:o,compress:true});else doc.addPage(fmt,o);
+      doc.addImage(c.toDataURL('image/jpeg',q),'JPEG',0,0,base.width,base.height);
+      c.width=0;
+    }
+    const blob=doc.output('blob');
+    if(blob.size>=file.size){$('status').textContent='File ini sudah ringkas, hasilnya tidak lebih kecil. Coba tingkat Kuat atau pakai file asli.'}
+    else{
+      out=blob;$('s1').textContent=size(file.size);
+      $('s2').textContent=`${size(blob.size)} (hemat ${Math.round((1-blob.size/file.size)*100)}%)`;
+      $('after').style.width='100%';$('result').hidden=false;$('status').textContent='Selesai.';
+      requestAnimationFrame(()=>requestAnimationFrame(()=>$('after').style.width=Math.max(2,blob.size/file.size*100)+'%'));
+    }
+  }catch(e){
+    $('status').textContent=e.name==='PasswordException'?'PDF ini terkunci kata sandi. Buka kuncinya dulu, lalu coba lagi.':'PDF tidak bisa diproses. Pastikan file tidak rusak atau coba file yang lebih kecil.';
+  }
+  busy=false;$('go').disabled=false;$('file').disabled=false;
+};
+$('dl').onclick=async()=>{
+  const filename=file.name.replace(/\.pdf$/i,'')+'-kompres.pdf';
+  const a=document.createElement('a');a.href=URL.createObjectURL(out);a.download=filename;a.click();
+  setTimeout(()=>URL.revokeObjectURL(a.href),1000);
+};
+</script>
+</body>
+</html>

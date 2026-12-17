@@ -3,7 +3,13 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>PDFCraft - All-in-One PDF Tools</title>
+    <!-- <title>PDFCraft - All-in-One PDF Tools</title> -->
+    <title>PDFCraft | All-in-One PDF Tools</title>
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23e11d48'/%3E%3Ctext x='32' y='41' font-family='Arial' font-size='24' font-weight='bold' text-anchor='middle' fill='white'%3EPDF%3C/text%3E%3C/svg%3E"
+    />
     <script src="https://cdn.tailwindcss.com"></script>
     <script>
       tailwind.config = {
@@ -46,6 +52,9 @@
           <nav
             class="hidden md:flex space-x-6 text-sm font-semibold text-slate-600"
           >
+            <a href="compress-pdf.html" class="hover:text-brand-500 transition"
+              >COMPRESS PDF</a
+            >
             <a href="merge-pdf.html" class="hover:text-brand-500 transition"
               >MERGE PDF</a
             >
@@ -129,6 +138,22 @@
       <div
         class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8"
       >
+        <!-- Compress PDF -->
+        <a
+          href="compress-pdf.html"
+          class="bg-white p-8 rounded-3xl border border-slate-200 shadow-sm hover:shadow-xl hover:border-brand-500 transition"
+        >
+          <div
+            class="w-14 h-14 bg-red-50 text-brand-500 rounded-2xl flex items-center justify-center text-2xl mb-6"
+          >
+            <i class="fa-solid fa-compress"></i>
+          </div>
+          <h3 class="text-xl font-bold text-slate-900 mb-2">Compress PDF</h3>
+          <p class="text-slate-600 text-sm">
+            Perkecil ukuran file PDF langsung di browser.
+          </p>
+        </a>
+
         <!-- Merge PDF -->
         <a
           href="merge-pdf.html"
@@ -357,6 +382,7 @@
       class="bg-white border-t border-slate-200 py-8 text-center text-xs text-slate-500"
     >
       <p>&copy; 2026 PDFCraft. All rights reserved.</p>
+      <p>by PPUPD Kab. Berau</p>
     </footer>
 
     <!-- JavaScript for Development Modal -->
