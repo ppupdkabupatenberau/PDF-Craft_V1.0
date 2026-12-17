@@ -457,8 +457,11 @@
           "flex-1 py-2 text-xs font-bold rounded-lg bg-white shadow-sm text-slate-800 transition";
         modeSelectPages.className =
           "flex-1 py-2 text-xs font-bold rounded-lg text-slate-500 hover:text-slate-800 transition";
+        // centang kartu yang belum terpilih tanpa menggambar ulang
+        Array.from(pagesGrid.children).forEach((card, index) => {
+          if (!selectedPagesStatus[index + 1]) card.click();
+        });
         for (let i = 1; i <= totalPages; i++) selectedPagesStatus[i] = true;
-        renderThumbnails();
         updateSummary();
       });
 
@@ -508,10 +511,10 @@
           const isSelected = selectedPagesStatus[i];
 
           const card = document.createElement("div");
-          card.className = `bg-white rounded-2xl border-2 ${isSelected ? "border-brand-500 shadow-md ring-2 ring-brand-500/20" : "border-slate-200 opacity-60"} p-3 flex flex-col items-center relative group cursor-pointer transition`;
+          card.className = `bg-white rounded-2xl border-2 ${isSelected ? "border-brand-500 shadow-md ring-2 ring-brand-500/20" : "border-slate-200 opacity-60"} p-3 flex flex-col items-center relative group cursor-pointer select-none`;
 
           card.innerHTML = `
-                    <div class="absolute top-3 right-3 w-6 h-6 rounded-full ${isSelected ? "bg-emerald-500 text-white" : "bg-slate-200 text-transparent"} flex items-center justify-center text-xs shadow z-10 transition">
+                    <div class="absolute top-3 right-3 w-6 h-6 rounded-full ${isSelected ? "bg-emerald-500 text-white" : "bg-slate-200 text-transparent"} flex items-center justify-center text-xs shadow z-10">
                         <i class="fa-solid fa-check"></i>
                     </div>
                     <div class="w-full h-44 bg-slate-50 rounded-xl border border-slate-100 flex items-center justify-center mb-3 overflow-hidden relative canvas-container">
